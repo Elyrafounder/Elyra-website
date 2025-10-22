@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elyra - It's Okay to Be Sad</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #e8e8e8;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .tear-animation {
+            position: fixed;
+            top: -20px;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle, rgba(100, 180, 255, 0.6), rgba(100, 180, 255, 0.1));
+            border-radius: 50% 50% 50% 0;
+            transform: rotate(45deg);
+            animation: fall linear infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(45deg);
+                opacity: 0;
+            }
+        }
+
+        header {
+            text-align: center;
+            padding: 100px 20px 60px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .header-social {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-social-link {
+            color: #a8c5e8;
+            text-decoration: none;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+        }
+
+        .header-social-link:hover {
+            color: #64b4ff;
+        }
+
+        .social-divider {
+            color: #6b7280;
+            opacity: 0.5;
+        }
+
+        .logo {
+            font-size: 4em;
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+
+        h1 {
+            font-size: 3.5em;
+            font-weight: 300;
+            letter-spacing: 8px;
+            margin-bottom: 20px;
+            color: #a8c5e8;
+            text-transform: uppercase;
+        }
+
+        .tagline {
+            font-size: 1.3em;
+            font-style: italic;
+            color: #b8d4f1;
+            opacity: 0.85;
+            margin-bottom: 40px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: rgba(100, 180, 255, 0.15);
+            border: 2px solid #64b4ff;
+            color: #a8c5e8;
+            text-decoration: none;
+            font-size: 1.1em;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            margin: 10px;
+        }
+
+        .cta-button:hover {
+            background: rgba(100, 180, 255, 0.25);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(100, 180, 255, 0.2);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        section {
+            padding: 80px 20px;
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            font-size: 2.5em;
+            color: #a8c5e8;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: 300;
+            letter-spacing: 3px;
+        }
+
+        .intro-text {
+            font-size: 1.2em;
+            line-height: 2;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto 60px;
+            color: #c8d8e8;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid rgba(100, 180, 255, 0.2);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(100, 180, 255, 0.4);
+            box-shadow: 0 10px 40px rgba(100, 180, 255, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .feature-card h3 {
+            font-size: 1.8em;
+            color: #a8c5e8;
+            margin-bottom: 15px;
+            font-weight: 400;
+        }
+
+        .feature-card p {
+            color: #c8d8e8;
+            line-height: 1.8;
+        }
+
+        .tokenomics {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 60px 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(100, 180, 255, 0.15);
+            margin: 60px 0;
+        }
+
+        .token-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .chart-section {
+            margin-top: 80px;
+            text-align: center;
+        }
+
+        .chart-section h3 {
+            font-size: 2em;
+            color: #a8c5e8;
+            margin-bottom: 40px;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .pie-chart-container {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 40px;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 30px;
+            background: rgba(100, 180, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            color: #64b4ff;
+            font-weight: 300;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1.1em;
+            color: #b8d4f1;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .cry-to-earn-explanation {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin: 60px 0;
+        }
+
+        .step-card {
+            background: rgba(100, 180, 255, 0.08);
+            padding: 40px;
+            border-radius: 15px;
+            border: 2px solid rgba(100, 180, 255, 0.3);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .step-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(100, 180, 255, 0.5);
+            box-shadow: 0 15px 50px rgba(100, 180, 255, 0.15);
+        }
+
+        .step-number {
+            font-size: 3.5em;
+            color: #64b4ff;
+            font-weight: 300;
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+
+        .step-card h3 {
+            font-size: 1.6em;
+            color: #a8c5e8;
+            margin-bottom: 15px;
+            font-weight: 400;
+        }
+
+        .step-card p {
+            color: #c8d8e8;
+            line-height: 1.8;
+            font-size: 1.05em;
+        }
+
+        .cry-earn-tagline {
+            text-align: center;
+            font-size: 1.3em;
+            color: #b8d4f1;
+            font-style: italic;
+            margin-top: 40px;
+            line-height: 1.8;
+        }
+
+        .emission-schedule {
+            background: rgba(100, 180, 255, 0.03);
+            padding: 35px 45px;
+            border-radius: 15px;
+            border-left: 3px solid rgba(100, 180, 255, 0.4);
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        .emission-schedule h3 {
+            font-size: 1.5em;
+            color: #a8c5e8;
+            margin-bottom: 18px;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .emission-schedule p {
+            color: #b8d4f1;
+            line-height: 1.9;
+            font-size: 1.1em;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        .roadmap-phase {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 40px;
+            border-radius: 15px;
+            border-left: 4px solid rgba(100, 180, 255, 0.4);
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .roadmap-phase:hover {
+            border-left-color: rgba(100, 180, 255, 0.7);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .phase-header h3 {
+            font-size: 1.8em;
+            color: #64b4ff;
+            margin-bottom: 10px;
+            font-weight: 400;
+        }
+
+        .phase-goal {
+            font-size: 1.15em;
+            color: #b8d4f1;
+            font-style: italic;
+            margin-bottom: 25px;
+            opacity: 0.9;
+        }
+
+        .phase-items {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .phase-items li {
+            padding: 12px 0 12px 30px;
+            position: relative;
+            color: #c8d8e8;
+            line-height: 1.7;
+            font-size: 1.05em;
+        }
+
+        .phase-items li:before {
+            content: '💧';
+            position: absolute;
+            left: 0;
+            opacity: 0.6;
+        }
+
+        .quote-section {
+            text-align: center;
+            padding: 100px 20px;
+            font-size: 1.8em;
+            font-style: italic;
+            color: #b8d4f1;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        footer {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(0, 0, 0, 0.3);
+            margin-top: 80px;
+        }
+
+        @media (max-width: 768px) {
+            .header-social {
+                position: static;
+                justify-content: center;
+                margin-bottom: 30px;
+            }
+
+            h1 {
+                font-size: 2.5em;
+                letter-spacing: 4px;
+            }
+
+            .tagline {
+                font-size: 1.1em;
+            }
+
+            h2 {
+                font-size: 2em;
+            }
+
+            .quote-section {
+                font-size: 1.4em;
+            }
+
+            .tokenomics-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .token-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .chart-section {
+                margin-top: 60px;
+            }
+
+            .pie-chart-container {
+                padding: 20px;
+            }
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+</head>
+<body>
+    <header>
+        <div class="header-social">
+            <a href="https://x.com/ElyraCoin" target="_blank" class="header-social-link">Twitter</a>
+            <span class="social-divider">|</span>
+            <a href="https://t.me/tearscoinsol" target="_blank" class="header-social-link">Telegram</a>
+        </div>
+        <div class="logo">💧</div>
+        <h1>$Elyra</h1>
+        <p class="tagline">"It's okay to be sad. Even when number goes down."</p>
+        <div>
+            <a href="https://docs.google.com/document/d/18doajQ8Zj2CTmdCdOM2YguA5wDU6zUoiWOa3ikHHOwE/edit?usp=sharing" target="_blank" class="cta-button" id="whitepaper-btn">Whitepaper</a>
+            <a href="#" class="cta-button" id="cry-to-earn-btn">Cry-to-Earn</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <section id="about">
+            <h2>The First Currency of Emotional Honesty</h2>
+            <p class="intro-text">
+                For years, digital culture has demanded optimism: "GM," "up only," "to the moon." 
+                But in between those slogans are the moments when markets crash, wallets empty, and confidence slips away. 
+                Elyra exists for those moments. A digital token on Solana that turns vulnerability into value, 
+                humor into healing, and sadness into a shared language.
+            </p>
+        </section>
+
+        <section id="cry-to-earn">
+            <h2>How Cry-to-Earn Works</h2>
+            <div class="cry-to-earn-explanation">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Share Your Sadness</h3>
+                    <p>Type what made you sad to Elyra Bot. Anything from missing a pump to losing someone close. No judgment, just honesty.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>AI Verification</h3>
+                    <p>Elyra Bot reads your entry and verifies it's genuine. We reward authenticity, not spam.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Earn ELYRA</h3>
+                    <p>Receive your reward. Each wallet has a daily limit to keep it fair. On red-market days, rewards rise — because sadness is collective.</p>
+                </div>
+            </div>
+            <p class="cry-earn-tagline">
+                💧 This creates a living archive of human emotion on-chain: an economy built not on greed, but on feeling.
+            </p>
+            <div class="emission-schedule">
+                <h3>💧 Tears Fade Over Time</h3>
+                <p>Like memories of sadness that slowly heal, Cry-to-Earn rewards gently decrease each year. Early tears are the most valuable — those who cry first, feel deepest. This isn't scarcity for greed; it's the natural rhythm of grief becoming wisdom.</p>
+            </div>
+        </section>
+
+        <section id="features">
+            <h2>The Elyra Ecosystem</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">🗳️</span>
+                    <h3>Elyra DAO</h3>
+                    <p>Governed by the community. Vote on emissions, donations, grants, and the evolution of our ecosystem. Democracy built on empathy, not just economics.</p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🎨</span>
+                    <h3>Cultural Movement</h3>
+                    <p>Celebrate the memes, music, and art that make sadness feel less lonely. Elyra Streams, Elyra Playlists, and funded artists who turn emotion into expression.</p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🤖</span>
+                    <h3>AI-Powered Journaling</h3>
+                    <p>An intelligent journaling app powered by Web3 technology. Track your emotions, receive personalized insights, and own your data on-chain. Your feelings, your control.</p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🔒</span>
+                    <h3>Privacy Protected</h3>
+                    <p>Elyra Bot never exposes personal data. Entries are anonymized and stored off-chain. We value feelings, not identities.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="tokenomics" class="tokenomics">
+            <h2>Tokenomics</h2>
+            <div class="token-stats">
+                <div class="stat-box">
+                    <div class="stat-number">1B</div>
+                    <div class="stat-label">$ELYRA Supply</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">Solana</div>
+                    <div class="stat-label">Blockchain</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">No Taxes</div>
+                    <div class="stat-label">Simple Design</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">Fair</div>
+                    <div class="stat-label">Community Driven</div>
+                </div>
+            </div>
+            <div class="chart-section">
+                <h3>Token Distribution</h3>
+                <div class="pie-chart-container">
+                    <canvas id="tokenChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="quote-section">
+            "Sometimes, value lies in the tear, not the pump. When you share sadness, you connect. 
+            When you connect, you heal. When you heal, you grow."
+        </section>
+
+        <section id="vision">
+            <h2>From Ibiza to the Blockchain</h2>
+            <p class="intro-text">
+                Born on an island known for its duality — both spiritual and superficial — Elyra carries 
+                the wisdom that peace doesn't come from pretending to be happy; it comes from being real. 
+                We're building an emotional economy where authenticity has value, where vulnerability becomes strength, 
+                and where we're sad together.
+            </p>
+        </section>
+
+        <section id="roadmap">
+            <h2>Roadmap</h2>
+            
+            <div class="roadmap-phase">
+                <div class="phase-header">
+                    <h3>Q4 2025 — Phase 1: Core Launch</h3>
+                    <p class="phase-goal">Deploy the token and establish the foundation of the ecosystem</p>
+                </div>
+                <ul class="phase-items">
+                    <li>Launch Elyra ($ELYRA) on Solana with audited smart contracts</li>
+                    <li>Release official website and whitepaper (v1)</li>
+                    <li>Launch Elyra Bot AI (beta) on Telegram and Discord</li>
+                    <li>Community airdrop to early adopters and Ibiza supporters</li>
+                    <li>Deploy initial liquidity pool and DEX listings on Raydium and Jupiter</li>
+                    <li>Establish core team and define Elyra DAO governance model</li>
+                </ul>
+            </div>
+
+            <div class="roadmap-phase">
+                <div class="phase-header">
+                    <h3>Q1–Q2 2026 — Phase 2: AI & Ecosystem Growth</h3>
+                    <p class="phase-goal">Strengthen the emotional economy and integrate user feedback</p>
+                </div>
+                <ul class="phase-items">
+                    <li>Upgrade Elyra Bot AI with improved sentiment detection and tipping functionality</li>
+                    <li>Launch Elyra Dashboard v1 — token analytics, mood tracking, engagement metrics</li>
+                    <li>Begin pilot testing Emotion-to-Chain Protocol (E2C) for anonymized emotion data</li>
+                    <li>Form community collaborations with artists and developers</li>
+                    <li>Release NFT collection "Tears of Ibiza" — representing community emotion</li>
+                </ul>
+            </div>
+
+            <div class="roadmap-phase">
+                <div class="phase-header">
+                    <h3>Q3–Q4 2026 — Phase 3: Platform Expansion</h3>
+                    <p class="phase-goal">Build functionality and community tools</p>
+                </div>
+                <ul class="phase-items">
+                    <li>Launch Elyra App (beta) — mood journaling, token rewards, emotional interactions</li>
+                    <li>Establish the Elyra DAO for community governance and proposal voting</li>
+                    <li>Integrate Elyra AI v2 with personalized emotional insights</li>
+                    <li>Begin community-led funding for emotional-impact projects via DAO grants</li>
+                    <li>Expand content and creative collaborations within Ibiza's cultural scene</li>
+                </ul>
+            </div>
+
+            <div class="roadmap-phase">
+                <div class="phase-header">
+                    <h3>2027 — Phase 4: Maturity & Refinement</h3>
+                    <p class="phase-goal">Stabilize, optimize, and scale the ecosystem</p>
+                </div>
+                <ul class="phase-items">
+                    <li>Launch Elyra API for third-party integrations</li>
+                    <li>Introduce Emotional Grants Program — DAO-backed funding for creative initiatives</li>
+                    <li>Release Elyra Bot AI v3 with deeper emotional context understanding</li>
+                    <li>Develop Elyra Foundation framework for long-term sustainability</li>
+                    <li>Release Elyra Dashboard v2 with on-chain analytics and sentiment reports</li>
+                </ul>
+            </div>
+
+            <div class="roadmap-phase">
+                <div class="phase-header">
+                    <h3>Beyond 2027 — Phase 5: Long-Term Stability</h3>
+                    <p class="phase-goal">Maintain growth and community-led governance</p>
+                </div>
+                <ul class="phase-items">
+                    <li>Transition governance fully to the Elyra DAO</li>
+                    <li>Regular AI updates and feature rollouts</li>
+                    <li>Continued development of emotional data protocols and research</li>
+                    <li>Ongoing partnerships with independent creators building on Elyra's emotional economy</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <h2>Join the Tearful Ones</h2>
+        <p style="margin: 20px 0; font-size: 1.1em; color: #b8d4f1;">
+            The original believers who turned a feeling into a currency
+        </p>
+        <p style="margin-top: 40px; opacity: 0.6;">
+            Elyra — the coin that doesn't pretend you're okay when you're not.
+        </p>
+        <p style="margin-top: 10px; opacity: 0.4; font-size: 0.9em;">
+            Created by Eiviss Mecani – 2025
+        </p>
+    </footer>
+
+    <script>
+        // Create pie chart
+        const ctx = document.getElementById('tokenChart').getContext('2d');
+        const tokenChart = new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: [
+                    'Cry to Earn Rewards',
+                    'Liquidity & Exchange',
+                    'Team & Founders',
+                    'Development & AI',
+                    'DAO Treasury',
+                    'Partnerships',
+                    'Community & Airdrops'
+                ],
+                datasets: [{
+                    data: [25, 25, 15, 10, 10, 10, 5],
+                    backgroundColor: [
+                        'rgba(100, 180, 255, 0.8)',
+                        'rgba(70, 130, 200, 0.7)',
+                        'rgba(130, 170, 220, 0.7)',
+                        'rgba(90, 150, 210, 0.7)',
+                        'rgba(110, 160, 230, 0.7)',
+                        'rgba(80, 140, 200, 0.7)',
+                        'rgba(120, 180, 240, 0.6)'
+                    ],
+                    borderColor: 'rgba(15, 33, 96, 0.8)',
+                    borderWidth: 2,
+                    hoverOffset: 15
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                cutout: '50%',
+                layout: {
+                    padding: 20
+                },
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        align: 'center',
+                        labels: {
+                            color: '#c8d8e8',
+                            font: {
+                                size: 14,
+                                family: 'Georgia, serif'
+                            },
+                            padding: 15,
+                            boxWidth: 20,
+                            boxHeight: 20,
+                            generateLabels: function(chart) {
+                                const data = chart.data;
+                                return data.labels.map((label, i) => ({
+                                    text: `${label} (${data.datasets[0].data[i]}%)`,
+                                    fillStyle: data.datasets[0].backgroundColor[i],
+                                    hidden: false,
+                                    index: i
+                                }));
+                            }
+                        }
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(10, 20, 40, 0.95)',
+                        titleColor: '#a8c5e8',
+                        bodyColor: '#c8d8e8',
+                        borderColor: 'rgba(100, 180, 255, 0.4)',
+                        borderWidth: 1,
+                        padding: 15,
+                        displayColors: true,
+                        titleFont: {
+                            size: 14,
+                            family: 'Georgia, serif'
+                        },
+                        bodyFont: {
+                            size: 13,
+                            family: 'Georgia, serif'
+                        },
+                        callbacks: {
+                            label: function(context) {
+                                return ` ${context.parsed}% of total supply`;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Create falling tear animations
+        function createTear() {
+            const tear = document.createElement('div');
+            tear.className = 'tear-animation';
+            tear.style.left = Math.random() * 100 + '%';
+            tear.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            tear.style.opacity = Math.random() * 0.5 + 0.2;
+            document.body.appendChild(tear);
+
+            setTimeout(() => {
+                tear.remove();
+            }, 5000);
+        }
+
+        // Create tears periodically
+        setInterval(createTear, 300);
+
+        // Cry-to-Earn coming soon alert
+        const cryToEarnBtn = document.getElementById('cry-to-earn-btn');
+        if (cryToEarnBtn) {
+            cryToEarnBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('Coming Soon! 💧\n\nThe Cry-to-Earn feature is currently in development. Stay tuned for updates on our social media channels.');
+            });
+        }
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
