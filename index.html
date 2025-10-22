@@ -17,6 +17,7 @@
             color: #e8e8e8;
             line-height: 1.6;
             overflow-x: hidden;
+            min-height: 100vh;
         }
 
         .tear-animation {
@@ -106,6 +107,7 @@
             border-radius: 50px;
             transition: all 0.3s ease;
             margin: 10px;
+            cursor: pointer;
         }
 
         .cta-button:hover {
@@ -408,11 +410,6 @@
                 font-size: 1.4em;
             }
 
-            .tokenomics-content {
-                grid-template-columns: 1fr;
-                gap: 40px;
-            }
-
             .token-stats {
                 grid-template-columns: 1fr;
             }
@@ -426,7 +423,6 @@
             }
         }
     </style>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
 </head>
 <body>
     <header>
@@ -439,8 +435,8 @@
         <h1>$Elyra</h1>
         <p class="tagline">"It's okay to be sad. Even when number goes down."</p>
         <div>
-            <a href="https://docs.google.com/document/d/18doajQ8Zj2CTmdCdOM2YguA5wDU6zUoiWOa3ikHHOwE/edit?usp=sharing" target="_blank" class="cta-button" id="whitepaper-btn">Whitepaper</a>
-            <a href="#" class="cta-button" id="cry-to-earn-btn">Cry-to-Earn</a>
+            <a href="https://docs.google.com/document/d/18doajQ8Zj2CTmdCdOM2YguA5wDU6zUoiWOa3ikHHOwE/edit?usp=sharing" target="_blank" class="cta-button">Whitepaper</a>
+            <a href="javascript:void(0);" class="cta-button" id="cry-to-earn-btn">Cry-to-Earn</a>
         </div>
     </header>
 
@@ -643,131 +639,141 @@
         </p>
     </footer>
 
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
     <script>
-        // Create pie chart
-        const ctx = document.getElementById('tokenChart').getContext('2d');
-        const tokenChart = new Chart(ctx, {
-            type: 'doughnut',
-            data: {
-                labels: [
-                    'Cry to Earn Rewards',
-                    'Liquidity & Exchange',
-                    'Team & Founders',
-                    'Development & AI',
-                    'DAO Treasury',
-                    'Partnerships',
-                    'Community & Airdrops'
-                ],
-                datasets: [{
-                    data: [25, 25, 15, 10, 10, 10, 5],
-                    backgroundColor: [
-                        'rgba(100, 180, 255, 0.8)',
-                        'rgba(70, 130, 200, 0.7)',
-                        'rgba(130, 170, 220, 0.7)',
-                        'rgba(90, 150, 210, 0.7)',
-                        'rgba(110, 160, 230, 0.7)',
-                        'rgba(80, 140, 200, 0.7)',
-                        'rgba(120, 180, 240, 0.6)'
-                    ],
-                    borderColor: 'rgba(15, 33, 96, 0.8)',
-                    borderWidth: 2,
-                    hoverOffset: 15
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: true,
-                cutout: '50%',
-                layout: {
-                    padding: 20
-                },
-                plugins: {
-                    legend: {
-                        position: 'bottom',
-                        align: 'center',
-                        labels: {
-                            color: '#c8d8e8',
-                            font: {
-                                size: 14,
-                                family: 'Georgia, serif'
-                            },
-                            padding: 15,
-                            boxWidth: 20,
-                            boxHeight: 20,
-                            generateLabels: function(chart) {
-                                const data = chart.data;
-                                return data.labels.map((label, i) => ({
-                                    text: `${label} (${data.datasets[0].data[i]}%)`,
-                                    fillStyle: data.datasets[0].backgroundColor[i],
-                                    hidden: false,
-                                    index: i
-                                }));
-                            }
-                        }
+        // Wait for page to fully load
+        window.addEventListener('DOMContentLoaded', function() {
+            
+            // Create pie chart
+            const canvas = document.getElementById('tokenChart');
+            if (canvas && typeof Chart !== 'undefined') {
+                const ctx = canvas.getContext('2d');
+                const tokenChart = new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: [
+                            'Cry to Earn Rewards',
+                            'Liquidity & Exchange',
+                            'Team & Founders',
+                            'Development & AI',
+                            'DAO Treasury',
+                            'Partnerships',
+                            'Community & Airdrops'
+                        ],
+                        datasets: [{
+                            data: [25, 25, 15, 10, 10, 10, 5],
+                            backgroundColor: [
+                                'rgba(100, 180, 255, 0.8)',
+                                'rgba(70, 130, 200, 0.7)',
+                                'rgba(130, 170, 220, 0.7)',
+                                'rgba(90, 150, 210, 0.7)',
+                                'rgba(110, 160, 230, 0.7)',
+                                'rgba(80, 140, 200, 0.7)',
+                                'rgba(120, 180, 240, 0.6)'
+                            ],
+                            borderColor: 'rgba(15, 33, 96, 0.8)',
+                            borderWidth: 2,
+                            hoverOffset: 15
+                        }]
                     },
-                    tooltip: {
-                        backgroundColor: 'rgba(10, 20, 40, 0.95)',
-                        titleColor: '#a8c5e8',
-                        bodyColor: '#c8d8e8',
-                        borderColor: 'rgba(100, 180, 255, 0.4)',
-                        borderWidth: 1,
-                        padding: 15,
-                        displayColors: true,
-                        titleFont: {
-                            size: 14,
-                            family: 'Georgia, serif'
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: true,
+                        cutout: '50%',
+                        layout: {
+                            padding: 20
                         },
-                        bodyFont: {
-                            size: 13,
-                            family: 'Georgia, serif'
-                        },
-                        callbacks: {
-                            label: function(context) {
-                                return ` ${context.parsed}% of total supply`;
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                align: 'center',
+                                labels: {
+                                    color: '#c8d8e8',
+                                    font: {
+                                        size: 14,
+                                        family: 'Georgia, serif'
+                                    },
+                                    padding: 15,
+                                    boxWidth: 20,
+                                    boxHeight: 20,
+                                    generateLabels: function(chart) {
+                                        const data = chart.data;
+                                        return data.labels.map((label, i) => ({
+                                            text: `${label} (${data.datasets[0].data[i]}%)`,
+                                            fillStyle: data.datasets[0].backgroundColor[i],
+                                            hidden: false,
+                                            index: i
+                                        }));
+                                    }
+                                }
+                            },
+                            tooltip: {
+                                backgroundColor: 'rgba(10, 20, 40, 0.95)',
+                                titleColor: '#a8c5e8',
+                                bodyColor: '#c8d8e8',
+                                borderColor: 'rgba(100, 180, 255, 0.4)',
+                                borderWidth: 1,
+                                padding: 15,
+                                displayColors: true,
+                                titleFont: {
+                                    size: 14,
+                                    family: 'Georgia, serif'
+                                },
+                                bodyFont: {
+                                    size: 13,
+                                    family: 'Georgia, serif'
+                                },
+                                callbacks: {
+                                    label: function(context) {
+                                        return ` ${context.parsed}% of total supply`;
+                                    }
+                                }
                             }
                         }
                     }
-                }
+                });
             }
-        });
 
-        // Create falling tear animations
-        function createTear() {
-            const tear = document.createElement('div');
-            tear.className = 'tear-animation';
-            tear.style.left = Math.random() * 100 + '%';
-            tear.style.animationDuration = (Math.random() * 3 + 2) + 's';
-            tear.style.opacity = Math.random() * 0.5 + 0.2;
-            document.body.appendChild(tear);
+            // Create falling tear animations
+            function createTear() {
+                const tear = document.createElement('div');
+                tear.className = 'tear-animation';
+                tear.style.left = Math.random() * 100 + '%';
+                tear.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                tear.style.opacity = Math.random() * 0.5 + 0.2;
+                document.body.appendChild(tear);
 
-            setTimeout(() => {
-                tear.remove();
-            }, 5000);
-        }
+                setTimeout(() => {
+                    tear.remove();
+                }, 5000);
+            }
 
-        // Create tears periodically
-        setInterval(createTear, 300);
+            // Create tears periodically
+            setInterval(createTear, 300);
 
-        // Cry-to-Earn coming soon alert
-        const cryToEarnBtn = document.getElementById('cry-to-earn-btn');
-        if (cryToEarnBtn) {
-            cryToEarnBtn.addEventListener('click', function(e) {
-                e.preventDefault();
-                alert('Coming Soon! 💧\n\nThe Cry-to-Earn feature is currently in development. Stay tuned for updates on our social media channels.');
-            });
-        }
+            // Cry-to-Earn coming soon alert
+            const cryToEarnBtn = document.getElementById('cry-to-earn-btn');
+            if (cryToEarnBtn) {
+                cryToEarnBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    alert('Coming Soon! 💧\n\nThe Cry-to-Earn feature is currently in development. Stay tuned for updates on our social media channels.');
+                });
+            }
 
-        // Smooth scroll for navigation
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
+            // Smooth scroll for navigation
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
             });
         });
     </script>
